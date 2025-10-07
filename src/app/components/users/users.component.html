@@ -1,0 +1,30 @@
+<div class="mt-4">
+  <H2>Users</H2>
+  <a class="btn btn-success" [routerLink]="['create']">Create User</a>
+  <hr />
+  <table class="table" *ngIf="users != undefined && users.length > 0">
+    <thead>
+      <tr>
+        <th>User Id</th>
+        <th>Name</th>
+        <th>City</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.userId }}</td>
+        <td>{{ user.name }}</td>
+        <td>{{ user.city }}</td>
+        <td>
+          <a class="btn btn-info" [routerLink]="['edit', user.userId]">Edit</a>
+          |
+          <a class="btn btn-danger" (click)="deleteUser(user.userId, user.name)"
+            >Delete</a
+          >
+        </td>
+      </tr>
+    </tbody>
+    <div *ngIf="users == undefined || users.length == 0">No users found!!!</div>
+  </table>
+</div>
